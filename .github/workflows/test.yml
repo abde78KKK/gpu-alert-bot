@@ -2,8 +2,6 @@ name: GPU Alert Bot
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 
 jobs:
   bot:
@@ -12,6 +10,11 @@ jobs:
     steps:
       - name: Recuperer le code
         uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
       - name: Lancer le bot
         run: python main.py
