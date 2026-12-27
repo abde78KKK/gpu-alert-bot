@@ -1,0 +1,26 @@
+{
+  "budget_max": 500,
+  "plateformes": [
+    "Leboncoin",
+    "Vinted"
+  ],
+  "modeles_prioritaires": [
+    "RX 7800 XT",
+    "RX 7900 GRE",
+    "RX 7700 XT",
+    "RTX 4070",
+    "RTX 4070 Super"
+  ],
+  "livraison": "France entière",
+  "remise_en_main_propre": "Paris et Île-de-France",
+  "etat_accepte": [
+    "Neuf",
+    "Occasion"
+  ],
+  "exclusions": [
+    "PC complet",
+    "Carte en panne",
+    "Pièces détachées",
+    "Doublons"
+  ]
+}
