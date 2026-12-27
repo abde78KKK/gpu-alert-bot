@@ -1,17 +1,19 @@
-name: Test Discord GPU Bot
+name: GPU Alert Bot
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 jobs:
-  test:
+  bot:
     runs-on: ubuntu-latest
 
     steps:
       - name: Recuperer le code
         uses: actions/checkout@v4
 
-      - name: Envoyer un message Discord
+      - name: Lancer le bot
         run: python main.py
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
