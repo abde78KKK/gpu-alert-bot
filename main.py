@@ -21,7 +21,13 @@ def envoyer_discord(message):
         headers={"Content-Type": "application/json"},
         method="POST"
     )
-    urllib.request.urlopen(req)
+ try:
+    with urllib.request.urlopen(req) as response:
+        print("Discord :", response.status)
+except urllib.error.HTTPError as e:
+    print("Erreur Discord :", e.code)
+    print("Détail :", e.read().decode("utf-8"))
+    raise
 
 print("Bot GPU démarré")
 print("Cartes surveillées :", ", ".join(CARTES))
