@@ -1,31 +1,34 @@
 import os
 import json
 import urllib.request
-import urllib.error
+from datetime import datetime
 
-webhook = os.environ.get("DISCORD_WEBHOOK", "").strip()
+WEBHOOK = os.environ.get("DISCORD_WEBHOOK")
 
-print("Webhook présent :", bool(webhook))
-print("Début de l'adresse :", webhook[:35])
+CARTES = [
+    "RX 7800 XT",
+    "RX 7900 GRE",
+    "RX 7700 XT",
+    "RTX 4070 SUPER",
+    "RTX 4070",
+]
 
-message = {"content": "✅ Test GPU Bot : connexion réussie !"}
+def envoyer_discord(message):
+    data = json.dumps({"content": message}).encode("utf-8")
+    req = urllib.request.Request(
+        WEBHOOK,
+        data=data,
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+    urllib.request.urlopen(req)
 
-data = json.dumps(message).encode("utf-8")
+print("Bot GPU démarré")
+print("Cartes surveillées :", ", ".join(CARTES))
+print("Date :", datetime.now().strftime("%d/%m/%Y %H:%M"))
 
-request = urllib.request.Request(
-    webhook,
-    data=data,
-    headers={
-        "Content-Type": "application/json",
-        "User-Agent": "GPUAlertBot/1.0"
-    },
-    method="POST"
+envoyer_discord(
+    "🟢 **GPU ALERT BOT ACTIVÉ**\n"
+    "Surveillance préparée pour Leboncoin et Vinted.\n"
+    "Cartes : " + ", ".join(CARTES)
 )
-
-try:
-    with urllib.request.urlopen(request) as response:
-        print("Succès :", response.status)
-except urllib.error.HTTPError as error:
-    print("Erreur HTTP :", error.code)
-    print("Réponse Discord :", error.read().decode())
-    raise
