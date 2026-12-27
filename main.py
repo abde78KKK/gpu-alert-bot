@@ -14,7 +14,10 @@ def envoyer_discord(message):
     req = urllib.request.Request(
         webhook,
         data=data,
-        headers={"Content-Type": "application/json"},
+        headers={
+    "Content-Type": "application/json",
+    "User-Agent": "Mozilla/5.0"
+},
         method="POST"
     )
 
