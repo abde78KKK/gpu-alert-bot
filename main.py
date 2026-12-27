@@ -1,33 +1,21 @@
-import os
 import json
-import urllib.request
-import urllib.error
+from filtrer import analyser_annonce, modele_prioritaire
+from alertes import envoyer_annonce
 
-WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "").strip()
+def traiter_annonce(annonce):
+    titre = annonce["titre"]
+    description = annonce.get("description", "")
+    prix = float(annonce["prix"])
 
-if not WEBHOOK:
-    raise RuntimeError("DISCORD_WEBHOOK absent")
+    if not analyser_annonce(titre, description, prix):
+        return
 
-def envoyer_discord(message):
-    data = json.dumps({"content": message}).encode("utf-8")
+    modeles = modele_prioritaire(titre, description)
 
-    req = urllib.request.Request(
-        WEBHOOK,
-        data=data,
-        headers={
-            "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0"
-        },
-        method="POST"
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=20) as response:
-            print("Discord :", response.status)
-    except urllib.error.HTTPError as e:
-        print("Erreur Discord :", e.code)
-        print("Détail :", e.read().decode("utf-8"))
-        raise
+    if modeles:
+        annonce["modeles"] = ", ".join(modeles)
+        envoyer_annonce(annonce)
 
 if __name__ == "__main__":
-    envoyer_discord("🟢 GPU ALERT BOT : connexion réussie")
+    print("GPU Alert Bot démarré.")
+    print("En attente d'une source autorisée d'annonces.")
